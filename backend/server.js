@@ -1,4 +1,4 @@
-// require("dotenv").config();
+require("dotenv").config();
 const express = require("express");
 const bodyParser = require("body-parser");
 const mongoose = require("mongoose");
@@ -40,7 +40,7 @@ app.use((error, req, res, next) => {
 });
 
 
-const dbUrl ="mongodb://saisrikarreddyk20:srikar7382@ac-vnld57x-shard-00-00.hxkqmok.mongodb.net:27017,ac-vnld57x-shard-00-01.hxkqmok.mongodb.net:27017,ac-vnld57x-shard-00-02.hxkqmok.mongodb.net:27017/?ssl=true&replicaSet=atlas-vnqso4-shard-0&authSource=admin&retryWrites=true&w=majority&appName=Cluster0";
+const dbUrl = process.env.MONGO_URI;
 
 mongoose
   .connect(dbUrl, { useNewUrlParser: true, useUnifiedTopology: true })
